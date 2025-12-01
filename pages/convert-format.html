@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert Format - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Convert Image Format</h1>
+            <p class="text-muted">Convert between PNG, JPG, and WEBP formats.</p>
+        </div>
+
+        <div class="card" style="max-width: 700px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-upload-cloud-2-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop image here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select Image</button>
+                </div>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+            </div>
+
+            <div id="editor-area" class="hidden" style="width: 100%;">
+                <img id="preview-img" style="max-width: 100%; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+
+                <div
+                    style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                    <h3 class="h3 mb-2">Output Format</h3>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
+                        <label
+                            style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer;">
+                            <input type="radio" name="format" value="png" checked>
+                            <span>PNG</span>
+                        </label>
+                        <label
+                            style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer;">
+                            <input type="radio" name="format" value="jpeg">
+                            <span>JPG</span>
+                        </label>
+                        <label
+                            style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer;">
+                            <input type="radio" name="format" value="webp">
+                            <span>WEBP</span>
+                        </label>
+                    </div>
+
+                    <div id="quality-control" class="hidden">
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Quality: <span
+                                id="quality-value">90</span>%</label>
+                        <input type="range" id="quality-slider" min="1" max="100" value="90" style="width: 100%;">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem;">
+                    <button id="convert-btn" class="btn btn-primary">
+                        <i class="ri-download-line"></i> Convert & Download
+                    </button>
+                    <button id="reset-btn" class="btn btn-danger">Start Over</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/convert-format.js"></script>
+</body>
+
+</html>

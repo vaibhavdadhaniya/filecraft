@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Image to PDF</h1>
+            <p class="text-muted">Convert JPG and PNG images to PDF files.</p>
+        </div>
+
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-image-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop images here</p>
+                        <p class="text-muted">JPG, PNG</p>
+                    </div>
+                    <button class="btn btn-primary">Select Images</button>
+                </div>
+                <input type="file" id="file-input" accept="image/jpeg,image/png" multiple class="hidden">
+            </div>
+
+            <div id="file-list" class="file-list hidden" style="width: 100%;"></div>
+
+            <div id="options-area" class="hidden mb-4" style="width: 100%; text-align: left;">
+                <div style="display: flex; gap: var(--spacing-lg);">
+                    <div style="flex: 1;">
+                        <label class="mb-1" style="display: block;">Orientation</label>
+                        <select id="orientation-select"
+                            style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                            <option value="p">Portrait</option>
+                            <option value="l">Landscape</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label class="mb-1" style="display: block;">Page Size</label>
+                        <select id="size-select"
+                            style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                            <option value="a4">A4</option>
+                            <option value="letter">Letter</option>
+                            <option value="fit">Fit to Image</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="action-area" class="hidden">
+                <button id="convert-btn" class="btn btn-primary">
+                    <i class="ri-file-pdf-line"></i> Convert to PDF
+                </button>
+            </div>
+
+            <div id="download-area" class="hidden mt-2">
+                <p class="text-muted mb-1">PDF created successfully!</p>
+                <a id="download-link" class="btn btn-secondary" download="images.pdf">
+                    <i class="ri-download-line"></i> Download PDF
+                </a>
+                <button id="reset-btn" class="btn btn-danger mt-1">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script type="module" src="../assets/js/tools/img2pdf.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,420 @@
+:root {
+    --primary-color: #4F46E5;
+    --primary-hover: #4338ca;
+    --secondary-color: #10B981;
+    --background-color: #F9FAFB;
+    --surface-color: #FFF;
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --error-color: #EF4444;
+    --border-color: #E5E7EB;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: .875rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --spacing-xs: .25rem;
+    --spacing-sm: .5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, .05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -1px rgba(0, 0, 0, .06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -2px rgba(0, 0, 0, .05);
+    --radius-sm: .375rem;
+    --radius-md: .5rem;
+    --radius-lg: .75rem;
+    --radius-full: 9999px;
+    --transition-fast: 150ms ease-in-out;
+    --transition-normal: 300ms ease-in-out
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast)
+}
+
+ul {
+    list-style: none
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md)
+}
+
+.text-center {
+    text-align: center
+}
+
+.mt-1 {
+    margin-top: var(--spacing-sm)
+}
+
+.mt-2 {
+    margin-top: var(--spacing-md)
+}
+
+.mt-4 {
+    margin-top: var(--spacing-xl)
+}
+
+.mb-1 {
+    margin-bottom: var(--spacing-sm)
+}
+
+.mb-2 {
+    margin-bottom: var(--spacing-md)
+}
+
+.mb-4 {
+    margin-bottom: var(--spacing-xl)
+}
+
+.hidden {
+    display: none !important
+}
+
+.h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -.025em
+}
+
+.h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -.025em
+}
+
+.h3 {
+    font-size: 1.5rem;
+    font-weight: 600
+}
+
+.text-sm {
+    font-size: var(--font-size-sm)
+}
+
+.text-muted {
+    color: var(--text-secondary)
+}
+
+.site-header {
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--spacing-md) 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm)
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm)
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-lg)
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-secondary)
+}
+
+.nav-link:hover {
+    color: var(--primary-color)
+}
+
+.main-content {
+    flex: 1;
+    padding: var(--spacing-xl) 0
+}
+
+.site-footer {
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    padding: var(--spacing-xl) 0;
+    margin-top: auto
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    text-align: center
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--spacing-lg)
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl)
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    gap: var(--spacing-sm)
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md)
+}
+
+.btn-secondary {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary)
+}
+
+.btn-secondary:hover {
+    background-color: var(--background-color);
+    border-color: var(--text-secondary)
+}
+
+.btn-danger {
+    background-color: #FEE2E2;
+    color: var(--error-color)
+}
+
+.btn-danger:hover {
+    background-color: #FECACA
+}
+
+.btn-remove {
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    transition: color var(--transition-fast)
+}
+
+.btn-remove:hover {
+    color: var(--error-color)
+}
+
+.card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-md)
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color)
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    background-color: #EEF2FF;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-sm)
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary)
+}
+
+.card-desc {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm)
+}
+
+.drop-zone {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    background-color: var(--surface-color);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    margin-bottom: var(--spacing-lg)
+}
+
+.drop-zone.drag-over {
+    border-color: var(--primary-color);
+    background-color: #EEF2FF;
+    transform: scale(1.01)
+}
+
+.drop-zone-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md)
+}
+
+.drop-icon {
+    font-size: 3rem;
+    color: var(--text-secondary)
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg)
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md)
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md)
+}
+
+.file-name {
+    font-weight: 500
+}
+
+.file-size {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm)
+}
+
+.alert-container {
+    position: fixed;
+    bottom: var(--spacing-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm)
+}
+
+.alert {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    color: #fff;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp .3s ease-out;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm)
+}
+
+.alert-success {
+    background-color: var(--secondary-color)
+}
+
+.alert-error {
+    background-color: var(--error-color)
+}
+
+.alert-info {
+    background-color: var(--primary-color)
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1
+    }
+}
+
+.ri-spin {
+    animation: spin 1s linear infinite
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg)
+    }
+
+    to {
+        transform: rotate(360deg)
+    }
+}

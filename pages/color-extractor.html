@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Extractor - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Dominant Color Extractor</h1>
+            <p class="text-muted">Extract dominant colors from images.</p>
+        </div>
+
+        <div class="card" style="max-width: 900px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-upload-cloud-2-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop image here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select Image</button>
+                </div>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+            </div>
+
+            <div id="result-area" class="hidden" style="width: 100%;">
+                <img id="preview-img" style="max-width: 100%; border-radius: var(--radius-md); margin-bottom: 2rem;">
+
+                <h3 class="h3 mb-2">Dominant Colors</h3>
+                <div id="colors-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                </div>
+
+                <button id="reset-btn" class="btn btn-danger">Extract From Another Image</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/color-extractor.js"></script>
+</body>
+
+</html>

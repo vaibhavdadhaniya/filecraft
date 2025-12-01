@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete PDF Pages - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Delete PDF Pages</h1>
+            <p class="text-muted">Select and remove unwanted pages from your PDF.</p>
+        </div>
+
+        <div class="card" style="max-width: 900px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-upload-cloud-2-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop PDF file here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select PDF File</button>
+                </div>
+                <input type="file" id="file-input" accept=".pdf" class="hidden">
+            </div>
+
+            <div id="options-area" class="hidden" style="width: 100%;">
+                <div class="mb-2">
+                    <h3 class="h3">Select Pages to Delete</h3>
+                    <p class="text-muted text-sm">Click on pages to mark for deletion</p>
+                </div>
+
+                <div id="pages-container"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                    <!-- Pages will be inserted here -->
+                </div>
+
+                <button id="delete-btn" class="btn btn-danger" style="width: 100%;">
+                    <i class="ri-delete-bin-line"></i> Delete Selected Pages
+                </button>
+            </div>
+
+            <div id="download-area" class="hidden mt-2">
+                <p class="text-muted mb-1">Pages deleted successfully!</p>
+                <a id="download-link" class="btn btn-secondary" download="modified.pdf">
+                    <i class="ri-download-line"></i> Download Modified PDF
+                </a>
+                <button id="reset-btn" class="btn btn-danger mt-1">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/delete-pages.js"></script>
+</body>
+
+</html>

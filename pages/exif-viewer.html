@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXIF Viewer - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">EXIF Metadata Viewer</h1>
+            <p class="text-muted">View photo metadata and camera settings.</p>
+        </div>
+
+        <div class="card" style="max-width: 900px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-upload-cloud-2-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop image here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select Image</button>
+                </div>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+            </div>
+
+            <div id="result-area" class="hidden" style="width: 100%;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <h3 class="h3 mb-1">Image</h3>
+                        <img id="preview-img" style="max-width: 100%; border-radius: var(--radius-md);">
+                    </div>
+                    <div>
+                        <h3 class="h3 mb-1">EXIF Data</h3>
+                        <div id="exif-data"
+                            style="max-height: 400px; overflow-y: auto; background: var(--bg-secondary); padding: 1rem; border-radius: var(--radius-md);">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="reset-btn" class="btn btn-danger">View Another Image</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/exif-viewer.js"></script>
+</body>
+
+</html>

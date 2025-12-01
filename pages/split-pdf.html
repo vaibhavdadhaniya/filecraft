@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split PDF - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Split PDF File</h1>
+            <p class="text-muted">Extract pages from your PDF document.</p>
+        </div>
+
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-scissors-cut-fill drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop PDF file here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select PDF File</button>
+                </div>
+                <input type="file" id="file-input" accept=".pdf" class="hidden">
+            </div>
+
+            <div id="file-info-area" class="hidden mb-4">
+                <div class="file-item">
+                    <div class="file-info">
+                        <i class="ri-file-pdf-line" style="font-size: 1.5rem; color: var(--error-color);"></i>
+                        <div>
+                            <div id="file-name" class="file-name">filename.pdf</div>
+                            <div id="file-size" class="file-size">1.2 MB</div>
+                        </div>
+                    </div>
+                    <button id="remove-btn" class="btn-remove">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="options-area" class="hidden" style="width: 100%; text-align: left;">
+                <h3 class="h3 mb-2">Split Options</h3>
+                <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                    <label style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                        <input type="radio" name="split-mode" value="all" checked>
+                        <span>Extract all pages</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                        <input type="radio" name="split-mode" value="range">
+                        <span>Select range</span>
+                    </label>
+                </div>
+
+                <div id="range-input-container" class="hidden mb-2">
+                    <label class="mb-1" style="display: block;">Page Range (e.g., 1-5, 8, 11-13)</label>
+                    <input type="text" id="range-input" placeholder="1-5"
+                        style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                    <p class="text-muted text-sm mt-1">Total pages: <span id="total-pages">0</span></p>
+                </div>
+
+                <button id="split-btn" class="btn btn-primary" style="width: 100%;">
+                    <i class="ri-scissors-cut-line"></i> Split PDF
+                </button>
+            </div>
+
+            <div id="download-area" class="hidden mt-2">
+                <p class="text-muted mb-1">Your PDF has been split!</p>
+                <a id="download-link" class="btn btn-secondary" download="split_files.zip">
+                    <i class="ri-download-line"></i> Download ZIP
+                </a>
+                <button id="reset-btn" class="btn btn-danger mt-1">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script type="module" src="../assets/js/tools/split.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileCraft - Merge, Split, Compress & More</title>
+    <meta name="description"
+        content="Free online file tools to merge, split, compress, and convert PDF files and images. Secure, fast, and runs entirely in your browser.">
+    <link rel="preload" href="assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="assets/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4F46E5">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">All Tools</a>
+                <a href="#footer" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h1 mb-1">Every tool you need to work with PDFs & Images</h1>
+            <p class="text-muted h3" style="font-weight: 400;">100% Free and Private. Files are processed locally.</p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container" style="max-width: 600px; margin: 0 auto 2rem auto; position: relative;">
+            <i class="ri-search-line"
+                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 1.25rem;"></i>
+            <input type="text" id="search-tools" placeholder="Search tools..."
+                style="width: 100%; padding: 0.75rem 1rem 0.75rem 3rem; border: 2px solid var(--border-color); border-radius: var(--radius-lg); font-size: 1rem; transition: border-color 0.2s;"
+                onfocus="this.style.borderColor='var(--primary-color)'"
+                onblur="this.style.borderColor='var(--border-color)'">
+        </div>
+
+        <div class="tools-grid">
+            <!-- Merge PDF -->
+            <a href="pages/merge-pdf.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-merge-cells-horizontal"></i>
+                </div>
+                <h2 class="card-title">Merge PDF</h2>
+                <p class="card-desc">Combine multiple PDFs into one unified document.</p>
+            </a>
+
+            <!-- Split PDF -->
+            <a href="pages/split-pdf.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-scissors-cut-fill"></i>
+                </div>
+                <h2 class="card-title">Split PDF</h2>
+                <p class="card-desc">Extract pages from your PDF or save each page as a separate file.</p>
+            </a>
+
+            <!-- Compress Image -->
+            <a href="pages/compress-image.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-file-zip-line"></i>
+                </div>
+                <h2 class="card-title">Compress Image</h2>
+                <p class="card-desc">Reduce image file size while maintaining the best quality.</p>
+            </a>
+
+            <!-- Image to PDF -->
+            <a href="pages/image-to-pdf.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-image-line"></i>
+                </div>
+                <h2 class="card-title">Image to PDF</h2>
+                <p class="card-desc">Convert JPG and PNG images to PDF files.</p>
+            </a>
+
+            <!-- ZIP Tool -->
+            <a href="pages/zip-tool.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-folder-zip-line"></i>
+                </div>
+                <h2 class="card-title">Create ZIP</h2>
+                <p class="card-desc">Compress multiple files into a single ZIP archive.</p>
+            </a>
+
+            <!-- PDF Viewer -->
+            <a href="pages/pdf-viewer.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-eye-line"></i>
+                </div>
+                <h2 class="card-title">PDF Viewer</h2>
+                <p class="card-desc">View PDF files directly in your browser.</p>
+            </a>
+
+            <!-- Watermark PDF -->
+            <a href="pages/watermark-pdf.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-water-flash-line"></i>
+                </div>
+                <h2 class="card-title">Watermark</h2>
+                <p class="card-desc">Stamp an image or text over your PDF.</p>
+            </a>
+
+            <!-- Rotate PDF -->
+            <a href="pages/rotate-pdf.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-rotate-lock-line"></i>
+                </div>
+                <h2 class="card-title">Rotate PDF</h2>
+                <p class="card-desc">Rotate PDF pages 90, 180, or 270 degrees.</p>
+            </a>
+
+            <!-- Delete PDF Pages -->
+            <a href="pages/delete-pdf-pages.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-delete-bin-line"></i>
+                </div>
+                <h2 class="card-title">Delete Pages</h2>
+                <p class="card-desc">Remove unwanted pages from your PDF.</p>
+            </a>
+
+            <!-- Extract Text -->
+            <a href="pages/extract-text.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-text"></i>
+                </div>
+                <h2 class="card-title">Extract Text</h2>
+                <p class="card-desc">Extract all text content from PDF files.</p>
+            </a>
+
+            <!-- Edit Metadata -->
+            <a href="pages/edit-metadata.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-edit-box-line"></i>
+                </div>
+                <h2 class="card-title">Edit Metadata</h2>
+                <p class="card-desc">Modify PDF title, author, and keywords.</p>
+            </a>
+
+            <!-- Password Protect -->
+            <a href="pages/protect-pdf.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-lock-password-line"></i>
+                </div>
+                <h2 class="card-title">Protect PDF</h2>
+                <p class="card-desc">Add password protection to your PDF.</p>
+            </a>
+
+            <!-- Resize Image -->
+            <a href="pages/resize-image.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-image-edit-line"></i>
+                </div>
+                <h2 class="card-title">Resize Image</h2>
+                <p class="card-desc">Change image dimensions with aspect ratio lock.</p>
+            </a>
+
+            <!-- Crop Image -->
+            <a href="pages/crop-image.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-crop-line"></i>
+                </div>
+                <h2 class="card-title">Crop Image</h2>
+                <p class="card-desc">Crop images with interactive selection.</p>
+            </a>
+
+            <!-- Convert Format -->
+            <a href="pages/convert-format.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-file-transfer-line"></i>
+                </div>
+                <h2 class="card-title">Convert Format</h2>
+                <p class="card-desc">Convert between PNG, JPG, and WEBP formats.</p>
+            </a>
+
+            <!-- HEIC to JPG -->
+            <a href="pages/heic-to-jpg.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-file-image-line"></i>
+                </div>
+                <h2 class="card-title">HEIC to JPG</h2>
+                <p class="card-desc">Convert Apple HEIC images to JPG format.</p>
+            </a>
+
+            <!-- Image Filters -->
+            <a href="pages/image-filters.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-contrast-line"></i>
+                </div>
+                <h2 class="card-title">Image Filters</h2>
+                <p class="card-desc">Apply brightness, blur, and sharpen effects.</p>
+            </a>
+
+            <!-- EXIF Viewer -->
+            <a href="pages/exif-viewer.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-camera-line"></i>
+                </div>
+                <h2 class="card-title">EXIF Viewer</h2>
+                <p class="card-desc">View photo metadata and camera settings.</p>
+            </a>
+
+            <!-- Remove Background -->
+            <a href="pages/remove-background.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-eraser-line"></i>
+                </div>
+                <h2 class="card-title">Remove Background</h2>
+                <p class="card-desc">Remove image background with threshold tool.</p>
+            </a>
+
+            <!-- Color Extractor -->
+            <a href="pages/color-extractor.html" class="card">
+                <div class="card-icon">
+                    <i class="ri-palette-line"></i>
+                </div>
+                <h2 class="card-title">Color Extractor</h2>
+                <p class="card-desc">Extract dominant colors from images.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="footer">
+        <div class="container footer-content">
+            <div class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </div>
+            <p class="text-muted">
+                &copy; 2025 FileCraft. All rights reserved. <br>
+                Files are processed entirely on your device. No data is sent to any server.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-tools');
+            const cards = document.querySelectorAll('.card');
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+
+                cards.forEach(card => {
+                    const title = card.querySelector('.card-title').textContent.toLowerCase();
+                    const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+                    const matches = title.includes(query) || desc.includes(query);
+                    card.style.display = matches ? '' : 'none';
+                });
+            });
+        });
+
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+    <script src="assets/js/core/icons-init.js"></script>
+</body>
+
+</html>

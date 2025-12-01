@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit PDF Metadata - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Edit PDF Metadata</h1>
+            <p class="text-muted">Modify title, author, subject, and keywords.</p>
+        </div>
+
+        <div class="card" style="max-width: 700px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-upload-cloud-2-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop PDF file here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select PDF File</button>
+                </div>
+                <input type="file" id="file-input" accept=".pdf" class="hidden">
+            </div>
+
+            <div id="form-area" class="hidden" style="width: 100%;">
+                <h3 class="h3 mb-2">PDF Metadata</h3>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.25rem;">Title</label>
+                        <input type="text" id="title"
+                            style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.25rem;">Author</label>
+                        <input type="text" id="author"
+                            style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.25rem;">Subject</label>
+                        <input type="text" id="subject"
+                            style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.25rem;">Keywords</label>
+                        <input type="text" id="keywords" placeholder="keyword1, keyword2, keyword3"
+                            style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                    </div>
+
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.25rem;">Creator</label>
+                        <input type="text" id="creator"
+                            style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                    </div>
+                </div>
+
+                <button id="save-btn" class="btn btn-primary mt-2" style="width: 100%;">
+                    <i class="ri-save-line"></i> Save Metadata
+                </button>
+            </div>
+
+            <div id="download-area" class="hidden mt-2">
+                <p class="text-muted mb-1">Metadata updated successfully!</p>
+                <a id="download-link" class="btn btn-secondary" download="updated-metadata.pdf">
+                    <i class="ri-download-line"></i> Download Updated PDF
+                </a>
+                <button id="reset-btn" class="btn btn-danger mt-1">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/metadata.js"></script>
+</body>
+
+</html>

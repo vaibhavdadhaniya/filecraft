@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compress Image - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/compressorjs/1.2.1/compressor.min.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Compress Image</h1>
+            <p class="text-muted">Reduce image size while maintaining quality.</p>
+        </div>
+
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-image-edit-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop images here</p>
+                        <p class="text-muted">JPG, PNG, WEBP</p>
+                    </div>
+                    <button class="btn btn-primary">Select Images</button>
+                </div>
+                <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" multiple class="hidden">
+            </div>
+
+            <div id="file-list" class="file-list hidden" style="width: 100%;"></div>
+
+            <div id="options-area" class="hidden mb-4" style="width: 100%; text-align: left;">
+                <label class="mb-1" style="display: block;">Compression Quality: <span
+                        id="quality-value">0.8</span></label>
+                <input type="range" id="quality-slider" min="0.1" max="1.0" step="0.1" value="0.8" style="width: 100%;">
+                <div
+                    style="display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-secondary);">
+                    <span>Low Quality (Small Size)</span>
+                    <span>High Quality (Large Size)</span>
+                </div>
+            </div>
+
+            <div id="action-area" class="hidden">
+                <button id="compress-btn" class="btn btn-primary">
+                    <i class="ri-file-zip-line"></i> Compress Images
+                </button>
+            </div>
+
+            <div id="download-area" class="hidden mt-2">
+                <p class="text-muted mb-1">Images compressed successfully!</p>
+                <div id="download-links" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+                <button id="reset-btn" class="btn btn-danger mt-2">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/compress.js"></script>
+</body>
+
+</html>

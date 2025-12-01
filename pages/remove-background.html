@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Background - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Remove Background</h1>
+            <p class="text-muted">Remove image background with threshold tool.</p>
+        </div>
+
+        <div class="card" style="max-width: 900px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-upload-cloud-2-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop image here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select Image</button>
+                </div>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+            </div>
+
+            <div id="editor-area" class="hidden" style="width: 100%;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <h3 class="h3 mb-1">Original</h3>
+                        <img id="original-img" style="max-width: 100%; border-radius: var(--radius-md);">
+                    </div>
+                    <div>
+                        <h3 class="h3 mb-1">Background Removed</h3>
+                        <canvas id="result-canvas"
+                            style="max-width: 100%; border-radius: var(--radius-md); background: repeating-conic-gradient(#ddd 0% 25%, white 0% 50%) 50% / 20px 20px;"></canvas>
+                    </div>
+                </div>
+
+                <div <div
+                    style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Sensitivity: <span
+                            id="threshold-value">50</span></label>
+                    <input type="range" id="threshold-slider" min="0" max="150" value="50" style="width: 100%;">
+                    <p class="text-muted text-sm mt-1">Lower = remove less, Higher = remove more</p>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem;">
+                    <button id="download-btn" class="btn btn-primary">
+                        <i class="ri-download-line"></i> Download PNG
+                    </button>
+                    <button id="reset-btn" class="btn btn-danger">Start Over</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/remove-bg.js"></script>
+</body>
+
+</html>

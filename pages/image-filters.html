@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Filters - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Image Filters</h1>
+            <p class="text-muted">Apply brightness, blur, and sharpen effects.</p>
+        </div>
+
+        <div class="card" style="max-width: 900px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-upload-cloud-2-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop image here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select Image</button>
+                </div>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+            </div>
+
+            <div id="editor-area" class="hidden" style="width: 100%;">
+                <canvas id="preview-canvas"
+                    style="max-width: 100%; border-radius: var(--radius-md); margin-bottom: 1.5rem;"></canvas>
+
+                <div
+                    style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                    <h3 class="h3 mb-2">Filters</h3>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Brightness: <span
+                                id="brightness-value">100</span>%</label>
+                        <input type="range" id="brightness-slider" min="0" max="200" value="100" style="width: 100%;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Contrast: <span
+                                id="contrast-value">100</span>%</label>
+                        <input type="range" id="contrast-slider" min="0" max="200" value="100" style="width: 100%;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Blur: <span
+                                id="blur-value">0</span>px</label>
+                        <input type="range" id="blur-slider" min="0" max="20" value="0" style="width: 100%;">
+                    </div>
+
+                    <button id="reset-filters-btn" class="btn btn-secondary" style="width: 100%;">Reset Filters</button>
+                </div>
+
+                <div style="display: flex; gap: 0.5rem;">
+                    <button id="download-btn" class="btn btn-primary">
+                        <i class="ri-download-line"></i> Download
+                    </button>
+                    <button id="reset-btn" class="btn btn-danger">Start Over</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/filters.js"></script>
+</body>
+
+</html>

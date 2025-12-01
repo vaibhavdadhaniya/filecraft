@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Viewer - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script>
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">PDF Viewer</h1>
+            <p class="text-muted">View PDF files directly in your browser.</p>
+        </div>
+
+        <div class="card" style="max-width: 1000px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-eye-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop PDF file here</p>
+                        <p class="text-muted">or click to select file</p>
+                    </div>
+                    <button class="btn btn-primary">Select PDF File</button>
+                </div>
+                <input type="file" id="file-input" accept=".pdf" class="hidden">
+            </div>
+
+            <div id="viewer-container" class="hidden" style="width: 100%;">
+                <div class="toolbar mb-2"
+                    style="display: flex; justify-content: space-between; align-items: center; background: #f3f4f6; padding: 0.5rem; border-radius: var(--radius-md);">
+                    <div class="file-name" id="file-name" style="font-weight: 500;">filename.pdf</div>
+                    <div class="controls" style="display: flex; gap: 0.5rem; align-items: center;">
+                        <button id="prev-btn" class="btn btn-secondary" style="padding: 0.25rem 0.5rem;"><i
+                                class="ri-arrow-left-s-line"></i></button>
+                        <span>Page <span id="page-num">1</span> of <span id="page-count">--</span></span>
+                        <button id="next-btn" class="btn btn-secondary" style="padding: 0.25rem 0.5rem;"><i
+                                class="ri-arrow-right-s-line"></i></button>
+                    </div>
+                    <button id="close-btn" class="btn btn-danger" style="padding: 0.25rem 0.5rem;"><i
+                            class="ri-close-line"></i> Close</button>
+                </div>
+
+                <div
+                    style="overflow: auto; background: #525659; padding: 1rem; border-radius: var(--radius-md); max-height: 80vh; display: flex; justify-content: center;">
+                    <canvas id="the-canvas" style="border: 1px solid black; direction: ltr;"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script type="module" src="../assets/js/tools/viewer.js"></script>
+</body>
+
+</html>

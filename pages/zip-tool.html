@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create ZIP - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Create ZIP Archive</h1>
+            <p class="text-muted">Compress multiple files into a single ZIP file.</p>
+        </div>
+
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <i class="ri-folder-zip-line drop-icon"></i>
+                    <div>
+                        <p class="h3">Drop files here</p>
+                        <p class="text-muted">Any file type</p>
+                    </div>
+                    <button class="btn btn-primary">Select Files</button>
+                </div>
+                <input type="file" id="file-input" multiple class="hidden">
+            </div>
+
+            <div id="file-list" class="file-list hidden" style="width: 100%;"></div>
+
+            <div id="action-area" class="hidden">
+                <div class="mb-2" style="text-align: left;">
+                    <label class="mb-1" style="display: block;">Archive Name</label>
+                    <input type="text" id="zip-name" value="archive" placeholder="archive"
+                        style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+                </div>
+                <button id="zip-btn" class="btn btn-primary">
+                    <i class="ri-file-zip-line"></i> Create ZIP
+                </button>
+            </div>
+
+            <div id="download-area" class="hidden mt-2">
+                <p class="text-muted mb-1">ZIP created successfully!</p>
+                <a id="download-link" class="btn btn-secondary" download="archive.zip">
+                    <i class="ri-download-line"></i> Download ZIP
+                </a>
+                <button id="reset-btn" class="btn btn-danger mt-1">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script type="module" src="../assets/js/tools/zip.js"></script>
+</body>
+
+</html>
