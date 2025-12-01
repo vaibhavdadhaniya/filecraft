@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV ↔ JSON Converter - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">CSV ↔ JSON Converter</h1>
+            <p class="text-muted">Convert between CSV and JSON formats.</p>
+        </div>
+
+        <div class="card" style="max-width: 1000px; margin: 0 auto;">
+            <div style="background: var(--bg-secondary); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; text-align: center;">
+                <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-right: 1rem;">
+                    <input type="radio" name="direction" value="csv-to-json" checked>
+                    <span>CSV → JSON</span>
+                </label>
+                <label style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="radio" name="direction" value="json-to-csv">
+                    <span>JSON → CSV</span>
+                </label>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h3 class="h3 mb-1">Input</h3>
+                    <textarea id="input-text" placeholder="Paste your data here..." style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical;"></textarea>
+                </div>
+                <div>
+                    <h3 class="h3 mb-1">Output</h3>
+                    <textarea id="output-text" readonly placeholder="Converted data will appear here..." style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical; background: var(--bg-secondary);"></textarea>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+                <button id="convert-btn" class="btn btn-primary">
+                    <i class="ri-file-transfer-line"></i> Convert
+                </button>
+                <button id="copy-btn" class="btn btn-secondary">
+                    <i class="ri-file-copy-line"></i> Copy Output
+                </button>
+            </div>
+
+            <div id="error" style="margin-top: 1rem; padding: 1rem; background: #FEF2F2; border: 1px solid var(--error-color); border-radius: var(--radius-md); color: var(--error-color); display: none;"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/csv-json.js"></script>
+</body>
+</html>

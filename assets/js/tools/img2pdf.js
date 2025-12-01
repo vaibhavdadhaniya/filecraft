@@ -1,6 +1,6 @@
-import { setupDropZone, formatBytes, validateFileSize, showToast } from '../core/utils.js';
-
+// Image to PDF Tool
 const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
 const fileList = document.getElementById('file-list');
 const optionsArea = document.getElementById('options-area');
 const actionArea = document.getElementById('action-area');
@@ -13,26 +13,58 @@ const sizeSelect = document.getElementById('size-select');
 
 let selectedFiles = [];
 
-setupDropZone('drop-zone', 'file-input', handleFilesSelect);
+// Setup drop zone
+dropZone.addEventListener('click', () => fileInput.click());
+
+dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('drag-over');
+});
+
+dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('drag-over');
+});
+
+dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    if (e.dataTransfer.files.length > 0) {
+        handleFilesSelect(e.dataTransfer.files);
+    }
+});
+
+fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+        handleFilesSelect(fileInput.files);
+    }
+});
 
 function handleFilesSelect(files) {
     const newFiles = Array.from(files).filter(file => file.type === 'image/jpeg' || file.type === 'image/png');
 
     if (newFiles.length === 0) {
-        showToast('Please select JPG or PNG images.', 'error');
+        alert('Please select JPG or PNG images.');
         return;
     }
 
     for (const file of newFiles) {
-        const validation = validateFileSize(file);
-        if (!validation.valid) {
-            showToast(validation.error, 'error');
+        if (file.size > 20 * 1024 * 1024) {
+            alert(`File ${file.name} exceeds 20MB limit.`);
             return;
         }
     }
 
     selectedFiles = [...selectedFiles, ...newFiles];
     updateUI();
+}
+
+function formatBytes(bytes, decimals = 2) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const dm = decimals < 0 ? 0 : decimals;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
 }
 
 function updateUI() {
@@ -87,58 +119,67 @@ convertBtn.addEventListener('click', async () => {
         const { jsPDF } = window.jspdf;
         const orientation = orientationSelect.value;
         const pageSize = sizeSelect.value;
+
+        // Initialize jsPDF
+        // If 'fit' is selected, we'll set the page size for each page dynamically
         const doc = new jsPDF({
             orientation: orientation,
             unit: 'mm',
-            format: pageSize === 'fit' ? 'a4' : pageSize // Default to A4 for init, will change if fit
+            format: pageSize === 'fit' ? 'a4' : pageSize
         });
 
-        // Remove the default first page if we are going to add pages manually or if fit mode
-        // Actually jsPDF starts with one page. We can edit it or add new ones.
+        // If we are not fitting to image, we start with a blank page.
+        // If we ARE fitting to image, we'll delete the first page and add new ones.
+        if (pageSize === 'fit') {
+            doc.deletePage(1);
+        }
 
         for (let i = 0; i < selectedFiles.length; i++) {
             const file = selectedFiles[i];
             const imgData = await readFileAsDataURL(file);
+
+            // Get image properties to calculate dimensions
             const imgProps = doc.getImageProperties(imgData);
-
-            if (i > 0) doc.addPage();
-
-            const pageWidth = doc.internal.pageSize.getWidth();
-            const pageHeight = doc.internal.pageSize.getHeight();
+            const imgWidth = imgProps.width;
+            const imgHeight = imgProps.height;
 
             if (pageSize === 'fit') {
-                // Resize page to match image
-                // Convert px to mm (approx 1px = 0.264583 mm)
-                const imgWidthMm = imgProps.width * 0.264583;
-                const imgHeightMm = imgProps.height * 0.264583;
-                doc.deletePage(i + 1); // Delete the current blank page
+                // Convert px to mm (1px = 0.264583 mm)
+                const imgWidthMm = imgWidth * 0.264583;
+                const imgHeightMm = imgHeight * 0.264583;
+
                 doc.addPage([imgWidthMm, imgHeightMm], imgWidthMm > imgHeightMm ? 'l' : 'p');
                 doc.addImage(imgData, 'JPEG', 0, 0, imgWidthMm, imgHeightMm);
             } else {
-                // Fit image to page
-                const ratio = Math.min(pageWidth / imgProps.width, pageHeight / imgProps.height);
-                const imgWidth = imgProps.width * ratio; // This logic is wrong for jsPDF addImage which expects mm or units
-                // jsPDF addImage(data, format, x, y, w, h)
-                // We need to calculate w and h in mm to fit the page
+                // Standard page size
+                if (i > 0) doc.addPage();
 
-                // Better approach:
-                // Calculate aspect ratio
-                const imgRatio = imgProps.width / imgProps.height;
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+
+                // Calculate aspect ratios
+                const imgRatio = imgWidth / imgHeight;
                 const pageRatio = pageWidth / pageHeight;
 
-                let w, h;
-                if (imgRatio > pageRatio) {
-                    w = pageWidth - 20; // 10mm margin
-                    h = w / imgRatio;
+                let finalWidth, finalHeight;
+
+                // Fit image within page margins (10mm)
+                const margin = 10;
+                const availableWidth = pageWidth - (margin * 2);
+                const availableHeight = pageHeight - (margin * 2);
+
+                if (imgRatio > availableWidth / availableHeight) {
+                    finalWidth = availableWidth;
+                    finalHeight = finalWidth / imgRatio;
                 } else {
-                    h = pageHeight - 20;
-                    w = h * imgRatio;
+                    finalHeight = availableHeight;
+                    finalWidth = finalHeight * imgRatio;
                 }
 
-                const x = (pageWidth - w) / 2;
-                const y = (pageHeight - h) / 2;
+                const x = (pageWidth - finalWidth) / 2;
+                const y = (pageHeight - finalHeight) / 2;
 
-                doc.addImage(imgData, 'JPEG', x, y, w, h);
+                doc.addImage(imgData, 'JPEG', x, y, finalWidth, finalHeight);
             }
         }
 
@@ -151,11 +192,9 @@ convertBtn.addEventListener('click', async () => {
         optionsArea.classList.add('hidden');
         fileList.classList.add('hidden');
 
-        showToast('PDF created successfully!', 'success');
-
     } catch (error) {
         console.error(error);
-        showToast('Error converting images to PDF.', 'error');
+        alert('Error converting images to PDF. Please try again.');
     } finally {
         convertBtn.disabled = false;
         convertBtn.innerHTML = '<i class="ri-file-pdf-line"></i> Convert to PDF';
@@ -174,5 +213,6 @@ function readFileAsDataURL(file) {
 resetBtn.addEventListener('click', () => {
     selectedFiles = [];
     downloadArea.classList.add('hidden');
+    fileInput.value = '';
     updateUI();
 });

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Cleaner - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Text Cleaner</h1>
+            <p class="text-muted">Clean and format text with various options.</p>
+        </div>
+
+        <div class="card" style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h3 class="h3 mb-1">Input</h3>
+                    <textarea id="input-text" placeholder="Paste your text here..."
+                        style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical;"></textarea>
+                </div>
+                <div>
+                    <h3 class="h3 mb-1">Output</h3>
+                    <textarea id="output-text" readonly placeholder="Cleaned text will appear here..."
+                        style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical; background: var(--bg-secondary);"></textarea>
+                </div>
+            </div>
+
+            <div
+                style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                <h3 class="h3 mb-2">Cleaning Options</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="trim-lines" checked>
+                        <span>Trim lines</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="remove-extra-spaces" checked>
+                        <span>Remove extra spaces</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="remove-empty-lines">
+                        <span>Remove empty lines</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="remove-tabs">
+                        <span>Remove tabs</span>
+                    </label>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Case Conversion</label>
+                    <select id="case-conversion"
+                        style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                        <option value="none">No change</option>
+                        <option value="lowercase">lowercase</option>
+                        <option value="uppercase">UPPERCASE</option>
+                        <option value="titlecase">Title Case</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+                <button id="clean-btn" class="btn btn-primary">
+                    <i class="ri-eraser-fill"></i> Clean Text
+                </button>
+                <button id="copy-btn" class="btn btn-secondary">
+                    <i class="ri-file-copy-line"></i> Copy Output
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/text-cleaner.js"></script>
+</body>
+
+</html>

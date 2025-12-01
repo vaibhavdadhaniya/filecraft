@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Diff - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">JSON Diff</h1>
+            <p class="text-muted">Compare JSON objects and show changes.</p>
+        </div>
+
+        <div class="card" style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h3 class="h3 mb-1">Original JSON</h3>
+                    <textarea id="json1" placeholder='{"key": "value"}' style="width: 100%; min-height: 300px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical;"></textarea>
+                </div>
+                <div>
+                    <h3 class="h3 mb-1">Modified JSON</h3>
+                    <textarea id="json2" placeholder='{"key": "new value"}' style="width: 100%; min-height: 300px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical;"></textarea>
+                </div>
+            </div>
+
+            <button id="compare-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 1.5rem;">
+                <i class="ri-code-line"></i> Compare JSON
+            </button>
+
+            <div id="result" style="display: none;">
+                <h3 class="h3 mb-1">Differences</h3>
+                <div id="diff-output" style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem;"></div>
+            </div>
+
+            <div id="error" style="margin-top: 1rem; padding: 1rem; background: #FEF2F2; border: 1px solid var(--error-color); border-radius: var(--radius-md); color: var(--error-color); display: none;"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/json-diff.js"></script>
+</body>
+</html>

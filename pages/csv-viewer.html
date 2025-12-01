@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Viewer - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">CSV Viewer</h1>
+            <p class="text-muted">View CSV files in a formatted table.</p>
+        </div>
+
+        <div class="card" style="max-width: 1200px; margin: 0 auto;">
+            <textarea id="csv-input" placeholder="Paste your CSV data here..." style="width: 100%; min-height: 200px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical; margin-bottom: 1rem;"></textarea>
+
+            <button id="view-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 1.5rem;">
+                <i class="ri-table-line"></i> View as Table
+            </button>
+
+            <div id="table-container" style="display: none; overflow-x: auto;"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/csv-viewer.js"></script>
+</body>
+</html>

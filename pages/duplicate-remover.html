@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate Line Remover - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">Duplicate Line Remover</h1>
+            <p class="text-muted">Remove duplicate lines from your text.</p>
+        </div>
+
+        <div class="card" style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h3 class="h3 mb-1">Input</h3>
+                    <textarea id="input-text" placeholder="Paste your text here..."
+                        style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical;"></textarea>
+                </div>
+                <div>
+                    <h3 class="h3 mb-1">Output</h3>
+                    <textarea id="output-text" readonly placeholder="Unique lines will appear here..."
+                        style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical; background: var(--bg-secondary);"></textarea>
+                </div>
+            </div>
+
+            <div
+                style="background: var(--bg-secondary); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" id="case-sensitive">
+                    <span>Case sensitive</span>
+                </label>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+                <button id="remove-btn" class="btn btn-primary">
+                    <i class="ri-filter-line"></i> Remove Duplicates
+                </button>
+                <button id="copy-btn" class="btn btn-secondary">
+                    <i class="ri-file-copy-line"></i> Copy Output
+                </button>
+            </div>
+
+            <div id="stats"
+                style="margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); display: none;">
+                <span>Removed <strong id="removed-count">0</strong> duplicate lines</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/duplicate-remover.js"></script>
+</body>
+
+</html>

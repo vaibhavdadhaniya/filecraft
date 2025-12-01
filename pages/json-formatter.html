@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter - FileCraft</title>
+    <link rel="preload" href="../assets/css/all.min.css" as="style">
+    <link rel="stylesheet" href="../assets/css/all.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">
+                <i class="ri-folders-line"></i>
+                <span>FileCraft</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">All Tools</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content container">
+        <div class="text-center mb-4">
+            <h1 class="h2 mb-1">JSON Formatter</h1>
+            <p class="text-muted">Format and beautify JSON with syntax highlighting.</p>
+        </div>
+
+        <div class="card" style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                <div>
+                    <h3 class="h3 mb-1">Input JSON</h3>
+                    <textarea id="input-json" placeholder='{"key": "value"}'
+                        style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical;"></textarea>
+                </div>
+                <div>
+                    <h3 class="h3 mb-1">Formatted JSON</h3>
+                    <textarea id="output-json" readonly placeholder="Formatted JSON will appear here..."
+                        style="width: 100%; min-height: 400px; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; resize: vertical; background: var(--bg-secondary);"></textarea>
+                </div>
+            </div>
+
+            <div
+                style="background: var(--bg-secondary); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+                <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Indent Size: <span
+                        id="indent-value">2</span> spaces</label>
+                <input type="range" id="indent-slider" min="2" max="8" step="2" value="2" style="width: 100%;">
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+                <button id="format-btn" class="btn btn-primary">
+                    <i class="ri-code-line"></i> Format JSON
+                </button>
+                <button id="minify-btn" class="btn btn-secondary">
+                    Minify JSON
+                </button>
+                <button id="copy-btn" class="btn btn-secondary">
+                    <i class="ri-file-copy-line"></i> Copy Output
+                </button>
+            </div>
+
+            <div id="error"
+                style="margin-top: 1rem; padding: 1rem; background: #FEF2F2; border: 1px solid var(--error-color); border-radius: var(--radius-md); color: var(--error-color); display: none;">
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p class="text-muted">&copy; 2025 FileCraft. Processed locally.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/core/icons-init.js"></script>
+    <script src="../assets/js/tools/json-formatter.js"></script>
+</body>
+
+</html>
